@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  cleanwhale-bot:
+    build: .
+    container_name: cleanwhale-bot
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Berlin
+    env_file:
+      - .env
+    volumes:
+      - ./users.json:/app/users.json
+      - ./blocked_dates.json:/app/blocked_dates.json
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
